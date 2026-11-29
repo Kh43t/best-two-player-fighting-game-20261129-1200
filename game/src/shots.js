@@ -63,7 +63,9 @@ export function stageShot(name, fight) {
     fight.p2.y = 606;
     fight.p1.meter = 100;
     fight.p2.meter = 40;
-    runFrames(fight, 14, (f, frame) => ({
+    // 15 steps: the special's startup (14) has just finished, the slash arc is
+    // drawn, and the hit has not landed yet — Tirta still stands in guard.
+    runFrames(fight, 15, (f, frame) => ({
       p1: frame === 0 ? { ...IDLE, special: true } : IDLE,
       p2: IDLE,
     }));
