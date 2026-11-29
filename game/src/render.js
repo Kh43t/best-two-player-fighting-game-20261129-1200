@@ -1,7 +1,7 @@
 // Everything the eye sees: the sunset plaza, the two fighters drawn as articulated
 // vector figures, the health bars, meters, banners and the title / pause / end
 // screens. Pure canvas 2D, no images, so the game loads nothing over the network.
-import { GROUND_Y, MAX_HEALTH, MAX_METER, STAGE_NAME, VIEW_H, VIEW_W } from './config.js';
+import { GROUND_Y, MAX_HEALTH, MAX_METER, MOVES, STAGE_NAME, VIEW_H, VIEW_W } from './config.js';
 
 export const SCREEN_TITLE = 'title';
 export const SCREEN_HELP = 'help';
@@ -338,6 +338,26 @@ export function createRenderer(canvas) {
     ctx.beginPath();
     ctx.arc(headX + dir * 7, headY - 1, 2.6, 0, Math.PI * 2);
     ctx.fill();
+    // The special's slash: a bright crescent that sweeps ahead of the fist while
+    // the move is in its active frames.
+    if (f.move === 'special' && f.moveT >= MOVES.special.startup && f.moveT <= MOVES.special.startup + MOVES.special.active) {
+      const sx = dir * 92;
+      ctx.save();
+      ctx.translate(sx, f.y - 128);
+      ctx.rotate(dir * 0.5);
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = d.accent;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(0, 0, 52, -1.1, 1.1);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38, -0.9, 0.9);
+      ctx.stroke();
+      ctx.restore();
+    }
     // Special ready: a glow around the fighter.
     if (f.meter >= MAX_METER && f.state !== 'ko' && f.state !== 'down') {
       const glow = ctx.createRadialGradient(0, f.y - 100, 10, 0, f.y - 100, 120);
@@ -475,8 +495,11 @@ export function createRenderer(canvas) {
     ctx.shadowBlur = 0;
     if (fight.bannerSub) {
       ctx.font = '600 24px Georgia, serif';
-      ctx.fillStyle = 'rgba(255,233,168,0.95)';
+      ctx.shadowColor = 'rgba(0,0,0,0.75)';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#ffe9a8';
       ctx.fillText(fight.bannerSub, W / 2, 344);
+      ctx.shadowBlur = 0;
     }
     ctx.restore();
   }

@@ -31,11 +31,13 @@ export function stageShot(name, fight) {
     return { screen: SCREEN_TITLE };
   }
   if (name === 'ko') {
-    // P2 never fights back; P1's brain finishes the round.
-    runFrames(fight, 600, (f, frame) => ({ p1: cpuInput(f, f.p1, f.p2, frame), p2: IDLE }));
+    // P2 never fights back; P1's brain finishes the round. P1 attacks twice as
+    // often here (frame doubled) so the K.O. lands before the pair drifts to a
+    // corner — the frame stays centred on the plaza.
+    runFrames(fight, 600, (f, frame) => ({ p1: cpuInput(f, f.p1, f.p2, frame * 2), p2: IDLE }));
     let guard = 0;
     while (fight.phase !== 'roundEnd' && guard < 900) {
-      stepFight(fight, { p1: cpuInput(fight, fight.p1, fight.p2, guard), p2: IDLE }, STEP);
+      stepFight(fight, { p1: cpuInput(fight, fight.p1, fight.p2, guard * 2), p2: IDLE }, STEP);
       guard += 1;
     }
     runFrames(fight, 8, () => ({ p1: IDLE, p2: IDLE }));
@@ -43,8 +45,18 @@ export function stageShot(name, fight) {
   }
   if (name === 'clash') {
     runFrames(fight, 300, autopilotBoth);
-    // Walk them together, charge the meter, then fire the special into a hit.
-    fight.p1.x = fight.p2.x - 150 * fight.p1.facing;
+    // Make sure Tirta is on his feet before the special: a sweep may have put
+    // him down, and a prone target makes a dull frame.
+    let guard = 0;
+    while ((fight.p2.state === 'down' || fight.p2.state === 'ko') && guard < 120) {
+      stepFight(fight, autopilotBoth(fight, guard), STEP);
+      guard += 1;
+    }
+    // Centre the pair, charge the meter, then fire the special into a hit.
+    fight.p1.x = 560;
+    fight.p2.x = 720;
+    fight.p1.y = 606;
+    fight.p2.y = 606;
     fight.p1.meter = 100;
     fight.p2.meter = 40;
     runFrames(fight, 16, (f, frame) => ({
@@ -54,7 +66,18 @@ export function stageShot(name, fight) {
     return { screen: SCREEN_PLAY };
   }
   // fight: a busy mid-match frame, health already dented, sparks in the air.
-  runFrames(fight, 620, autopilotBoth);
+  // Play forward, then keep stepping until the fighters are close and a blow is
+  // landing (or a spark is flying) — a real moment of the match, not a pose.
+  runFrames(fight, 420, autopilotBoth);
+  let guard = 0;
+  while (guard < 1200) {
+    const gap = Math.abs(fight.p1.x - fight.p2.x);
+    const midSwing = [fight.p1, fight.p2].some((f) => f.state === 'attack' && f.moveT > 8);
+    if (gap < 150 && (midSwing || fight.sparks.length > 0)) break;
+    stepFight(fight, autopilotBoth(fight, guard), STEP);
+    guard += 1;
+    if (fight.phase !== 'fight') break;
+  }
   return { screen: SCREEN_PLAY };
 }
 
