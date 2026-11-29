@@ -548,7 +548,7 @@ export function createRenderer(canvas) {
       'P2 — TIRTA (teal):  ←/→ gerak, ↑ lompat, ↓ blok, , jab, . cross, / tendang, Shift kanan jurus.',
       '',
       'Tahan S / ↓ sambil menunduk + H / / untuk sapuan bawah — lawan jatuh dan tidak bisa blok.',
-      'Jurus (meter penuh, berkilau) meluncur jauh dan memberi 22 damage — simpan untuk penutup ronde.',
+      'Jurus (meter penuh, berkilau) meluncur jauh dan memberi 20 damage — simpan untuk penutup ronde.',
       'Blok mengurangi damage jadi 1, tapi meter lawan tetap naik. Lompat + tendang = tendangan udara.',
       '',
       'Enter mulai, P jeda, M musik, klik juga bisa. Selamat bertarung di Alun-Alun Senja.',

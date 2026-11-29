@@ -16,11 +16,11 @@ export const JUMP_VELOCITY = -880;
 /** A move's timing in frames at 60 fps, its reach, damage and stun. */
 export const MOVES = {
   jab: { startup: 4, active: 3, recovery: 8, range: 66, damage: 5, hitstun: 12, blockstun: 8, meter: 8, lunge: 26 },
-  cross: { startup: 8, active: 4, recovery: 14, range: 88, damage: 9, hitstun: 17, blockstun: 11, meter: 10, lunge: 40 },
-  kick: { startup: 11, active: 4, recovery: 18, range: 108, damage: 12, hitstun: 21, blockstun: 14, meter: 12, lunge: 46 },
-  sweep: { startup: 13, active: 4, recovery: 22, range: 100, damage: 10, hitstun: 34, blockstun: 15, meter: 12, lunge: 30, knockdown: true },
-  jumpkick: { startup: 5, active: 99, recovery: 8, range: 92, damage: 11, hitstun: 19, blockstun: 13, meter: 10, lunge: 0, air: true },
-  special: { startup: 14, active: 6, recovery: 24, range: 158, damage: 22, hitstun: 30, blockstun: 20, meter: 0, lunge: 190, knockdown: true, cost: 100 },
+  cross: { startup: 8, active: 4, recovery: 14, range: 88, damage: 8, hitstun: 17, blockstun: 11, meter: 10, lunge: 40 },
+  kick: { startup: 11, active: 4, recovery: 18, range: 108, damage: 10, hitstun: 21, blockstun: 14, meter: 12, lunge: 46 },
+  sweep: { startup: 13, active: 4, recovery: 22, range: 100, damage: 9, hitstun: 34, blockstun: 15, meter: 12, lunge: 30, knockdown: true },
+  jumpkick: { startup: 5, active: 99, recovery: 8, range: 92, damage: 10, hitstun: 19, blockstun: 13, meter: 10, lunge: 0, air: true },
+  special: { startup: 14, active: 6, recovery: 24, range: 158, damage: 20, hitstun: 30, blockstun: 20, meter: 0, lunge: 190, knockdown: true, cost: 100 },
 };
 
 /** The two original fighters. Same moves, different bodies and temperaments. */

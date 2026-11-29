@@ -414,6 +414,14 @@ export function cpuInput(state, me, foe, frame) {
     if (r.next() < 0.02) input.jump = true;
     return input;
   }
+  // Attacks are throttled: a fighter commits to one strike about every half
+  // second, so a round lasts 20–40 s of real fighting instead of a 7 s blur.
+  if (me._cpuPhase === undefined) me._cpuPhase = Math.floor(r.next() * 28);
+  if ((frame + me._cpuPhase) % 28 !== 0) {
+    if (r.next() < 0.25) input.block = true;
+    else if (r.next() < 0.3) input[toward === 'right' ? 'left' : 'right'] = true;
+    return input;
+  }
   const pick = r.next();
   if (me.meter >= MAX_METER && pick < 0.14) input.special = true;
   else if (pick < 0.3) input.jab = true;
