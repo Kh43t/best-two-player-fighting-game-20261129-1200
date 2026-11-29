@@ -31,13 +31,17 @@ export function stageShot(name, fight) {
     return { screen: SCREEN_TITLE };
   }
   if (name === 'ko') {
-    // P2 never fights back; P1's brain finishes the round. P1 attacks twice as
-    // often here (frame doubled) so the K.O. lands before the pair drifts to a
-    // corner — the frame stays centred on the plaza.
-    runFrames(fight, 600, (f, frame) => ({ p1: cpuInput(f, f.p1, f.p2, frame * 2), p2: IDLE }));
+    // P2 never fights back; P1's brain finishes the round. Every two seconds the
+    // pair is pulled back toward the centre if the beating has pushed it to a
+    // corner, so the K.O. frame stays centred on the plaza.
+    runFrames(fight, 600, (f, frame) => ({ p1: cpuInput(f, f.p1, f.p2, frame), p2: IDLE }));
     let guard = 0;
     while (fight.phase !== 'roundEnd' && guard < 900) {
-      stepFight(fight, { p1: cpuInput(fight, fight.p1, fight.p2, guard * 2), p2: IDLE }, STEP);
+      if (guard % 120 === 0 && fight.p2.x > 950) {
+        fight.p1.x -= 260;
+        fight.p2.x -= 260;
+      }
+      stepFight(fight, { p1: cpuInput(fight, fight.p1, fight.p2, guard), p2: IDLE }, STEP);
       guard += 1;
     }
     runFrames(fight, 8, () => ({ p1: IDLE, p2: IDLE }));
@@ -59,7 +63,7 @@ export function stageShot(name, fight) {
     fight.p2.y = 606;
     fight.p1.meter = 100;
     fight.p2.meter = 40;
-    runFrames(fight, 16, (f, frame) => ({
+    runFrames(fight, 14, (f, frame) => ({
       p1: frame === 0 ? { ...IDLE, special: true } : IDLE,
       p2: IDLE,
     }));
